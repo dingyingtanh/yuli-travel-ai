@@ -1,0 +1,17 @@
+/.idea/
+/.vscode/
+/.codex/
+/.aws/
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+!.env.example
+application-local.yml
+
+node_modules/
+target/
+dist/
+
+/yuli-travel-ai-brand.zip

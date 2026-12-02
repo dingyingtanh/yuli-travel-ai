@@ -1,0 +1,6 @@
+[submodule "yuli-travel-web"]
+	path = yuli-travel-web
+	url = https://github.com/dingyingtanh/ai-code-helper-frontend.git
+[submodule "yuli-travel-server"]
+	path = yuli-travel-server
+	url = https://github.com/dingyingtanh/ai-code-helper.git
