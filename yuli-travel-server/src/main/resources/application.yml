@@ -1,0 +1,45 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+    session:
+      tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: lax
+spring:
+  config:
+    import: "optional:file:./.env[.properties]"
+  datasource:
+    url: ${YULI_TRAVEL_DATABASE_URL:jdbc:mysql://127.0.0.1:3306/yuli_travel}
+    username: ${YULI_TRAVEL_DATABASE_USER:root}
+    password: ${YULI_TRAVEL_DATABASE_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema-v1-mysql.sql
+  application:
+    name: yuli-travel-server
+  profiles:
+    default: local
+
+management:
+  endpoints:
+    access:
+      default: none
+    web:
+      discovery:
+        enabled: false
+
+logging:
+  level:
+    # 旧版 MCP 库在调试和解析错误路径仍可能输出带密钥的 URL 或响应正文。
+    dev.langchain4j.mcp: "OFF"
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+    import: "optional:file:./src/main/resources/application-local.yml"

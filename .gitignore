@@ -1,4 +1,4 @@
-/.idea/
+.idea/
 /.vscode/
 /.codex/
 /.aws/
@@ -15,6 +15,6 @@ target/
 dist/
 
 /yuli-travel-ai-brand.zip
-/yuli-travel-server/
-/yuli-travel-web/
+/yuli-travel-server/bug
+/yuli-travel-web/prompt
 /.git-backups/

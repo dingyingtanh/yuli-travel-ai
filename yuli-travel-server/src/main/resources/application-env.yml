@@ -1,0 +1,13 @@
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: ${YULI_CHAT_BASE_URL}
+      api-key: ${YULI_CHAT_API_KEY}
+      model-name: ${YULI_CHAT_MODEL}
+  community:
+    dashscope:
+      embedding-model:
+        api-key: ${YULI_EMBEDDING_API_KEY}
+        model-name: ${YULI_EMBEDDING_MODEL}
+bigmodel:
+  api-key: ${YULI_MCP_API_KEY}

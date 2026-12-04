@@ -1,0 +1,73 @@
+:root {
+  --page: #f3f6fc;
+  --surface: #fff;
+  --surface-subtle: #f6f8fe;
+  --surface-accent: #edf2ff;
+  --ink: #172546;
+  --text: #283858;
+  --muted: #536280;
+  --line: #dce4f2;
+  --control-line: #7a8ca9;
+  --blue: #2861e6;
+  --blue-action: #2354c9;
+  --blue-hover: #1941a7;
+  --cyan: #20c9db;
+  --gold: #ffdb76;
+  --purple: #8553ef;
+  --focus: #5944c8;
+  --night: #0e1a3a;
+  --night-blue: #172e64;
+  --workspace-width: 1220px;
+  --page-gutter: clamp(16px, 4vw, 36px);
+  --card-shadow: 0 12px 32px #192e6810;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100dvh;
+}
+
+:where(button, input, select, textarea, a[href]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+::selection {
+  color: var(--ink);
+  background: #cde9ff;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}

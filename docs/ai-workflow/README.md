@@ -2,7 +2,7 @@
 
 在 Codex 中打开 `yuli-travel-ai` 根目录。根目录的 [AGENTS.md](../../AGENTS.md) 是统一规则入口。本项目按《郁离｜星空舰队 AI 软件开发工作流 · 最终统一版》（FINAL-2026.12，2026-12-03）接入，项目内以[工作流政策](policy.md)和[编码规范](standards.md)为准。
 
-项目级规则覆盖工作区内全部目录，包括根仓库忽略的 `yuli-travel-server` 和 `yuli-travel-web`。在本工作区的子目录启动会话时，Codex 按项目根目录到当前目录的路径发现规则。跨目录任务还需主动读取目标目录已有的规则。 [Codex 项目规则发现](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Skills 作用域](https://learn.chatgpt.com/docs/build-skills)
+项目级规则覆盖工作区内全部目录，包括 `yuli-travel-server` 和 `yuli-travel-web`。在本工作区的子目录启动会话时，Codex 按项目根目录到当前目录的路径发现规则。跨目录任务还需主动读取目标目录已有的规则。 [Codex 项目规则发现](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Skills 作用域](https://learn.chatgpt.com/docs/build-skills)
 
 ## 架构索引
 
@@ -21,13 +21,14 @@
 
 ## Git 版本管理
 
-根仓库跟踪工作区规则、文档和品牌源文件。`yuli-travel-server`、`yuli-travel-web` 是本地目录，由根仓库的 `.gitignore` 忽略。克隆根仓库后，开发前后端需要自行准备这两个目录。品牌压缩包属于导出产物。
+根仓库跟踪 `yuli-travel-server`、`yuli-travel-web` 的源码和测试，以及工作区规则、文档和品牌源文件。克隆根仓库即可获取前后端源码。开发前按下方验证入口准备依赖和本地运行配置。Git 忽略本地运行配置、依赖目录、构建产物和品牌压缩包。
 
 从根目录检查跟踪和忽略状态。
 
 ```powershell
 git status --short
-git check-ignore -v -- yuli-travel-server/ yuli-travel-web/
+git ls-files -- yuli-travel-server/pom.xml yuli-travel-web/package.json
+git check-ignore -v -- yuli-travel-server/.env yuli-travel-server/src/main/resources/application-local.yml yuli-travel-web/dist/
 ```
 
 ## 项目技能
