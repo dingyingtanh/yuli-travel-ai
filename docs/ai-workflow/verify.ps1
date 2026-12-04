@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $workspaceRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $strictUtf8 = [System.Text.UTF8Encoding]::new($false, $true)
-$skillNames = @('software-architecture', 'debugging', 'code-review', 'testing')
+$skillNames = @('software-architecture', 'api-documentation-cn', 'debugging', 'code-review', 'testing')
 $markdownPaths = @(
     'AGENTS.md'
     'docs/ai-workflow/README.md'
